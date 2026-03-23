@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEW MINING — Bitcoin Mining in 2026</title>
+
+    <!-- Fonts: Archivo Black (display headings) + Space Grotesk (body text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-primary:    #1a1a1a;
+            --bg-secondary:  #222222;
+            --bg-card:       #2a2a2a;
+            --accent:        #FF5722;
+            --accent-dark:   #E64A19;
+            --accent-light:  #FF6D3A;
+            --accent-glow:   rgba(255, 87, 34, 0.20);
+            --text-primary:  #ffffff;
+            --text-secondary: rgba(255,255,255,0.65);
+            --text-muted:    rgba(255,255,255,0.30);
+            --text-on-accent: #ffffff;
+            --border-subtle: rgba(255,255,255,0.08);
+
+            --font-display:   'Archivo Black', Impact, sans-serif;
+            --font-body:      'Space Grotesk', system-ui, sans-serif;
+            --title-size:     clamp(2.2rem, 5.5vw, 5.5rem);
+            --h2-size:        clamp(1.6rem, 3.8vw, 3.2rem);
+            --h3-size:        clamp(1.1rem, 2.2vw, 1.8rem);
+            --subtitle-size:  clamp(1rem, 1.5vw, 1.4rem);
+            --body-size:      clamp(0.9rem, 1.3vw, 1.15rem);
+            --small-size:     clamp(0.8rem, 1.05vw, 1rem);
+            --label-size:     clamp(0.7rem, 0.9vw, 0.88rem);
+            --number-bg-size: clamp(5rem, 18vw, 16rem);
+
+            --slide-padding:  clamp(1.5rem, 4vw, 4rem);
+            --content-gap:    clamp(0.8rem, 2vw, 2rem);
+            --card-padding:   clamp(0.8rem, 1.5vw, 1.5rem);
+            --card-radius:    clamp(0.5rem, 1vw, 0.75rem);
+
+            --transition-speed: 0.4s;
+            --reveal-distance:  30px;
+        }
+
+        html, body { height: 100%; overflow-x: hidden; }
+        html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+
+        .slide {
+            width: 100vw; height: 100vh; height: 100dvh;
+            overflow: hidden; scroll-snap-align: start;
+            display: flex; flex-direction: column; position: relative;
+        }
+
+        .slide-content {
+            flex: 1; display: flex; flex-direction: column;
+            justify-content: center; max-height: 100%; overflow: hidden;
+            padding: var(--slide-padding);
+        }
+
+        @media (max-height: 700px) {
+            :root { --slide-padding: clamp(0.75rem, 3vw, 2rem); --title-size: clamp(1.25rem, 4.5vw, 2.5rem); }
+        }
+        @media (max-height: 600px) { .nav-dots, .keyboard-hint { display: none; } }
+        @media (max-height: 500px) { :root { --title-size: clamp(1rem, 3.5vw, 1.5rem); } }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+            html { scroll-behavior: auto; }
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-body); font-size: var(--body-size);
+            color: var(--text-primary); background: var(--bg-primary);
+            line-height: 1.5; -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; letter-spacing: -0.02em; text-transform: uppercase; }
+        h1 { font-size: var(--title-size); }
+        h2 { font-size: var(--h2-size); }
+        h3 { font-size: var(--h3-size); }
+        .accent { color: var(--accent); }
+        .subtitle { font-size: var(--subtitle-size); color: var(--text-secondary); font-weight: 400; line-height: 1.4; }
+        .label { font-size: var(--label-size); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; }
+        .small-text { font-size: var(--small-size); color: var(--text-secondary); }
+
+        .slide { background: var(--bg-primary); }
+        .slide-alt { background: var(--bg-secondary); }
+        .slide-content { position: relative; z-index: 1; }
+
+        .slide-number-bg {
+            position: absolute; top: clamp(-1rem, -2vw, -2rem); right: clamp(0.5rem, 2vw, 2rem);
+            font-family: var(--font-display); font-size: var(--number-bg-size);
+            color: rgba(255,255,255,0.03); z-index: 0; line-height: 1; pointer-events: none; user-select: none;
+        }
+
+        .breadcrumb {
+            position: absolute; top: var(--slide-padding); left: var(--slide-padding);
+            font-size: var(--label-size); color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.15em; z-index: 2;
+        }
+        .breadcrumb .accent { color: var(--accent); }
+
+        .bottom-bar {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: clamp(0.4rem, 1vw, 0.75rem) var(--slide-padding);
+            font-size: var(--label-size); color: var(--text-muted);
+            border-top: 1px solid var(--border-subtle); z-index: 2;
+            background: rgba(26,26,26,0.8); backdrop-filter: blur(8px);
+        }
+        .bottom-bar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--content-gap); align-items: center; flex: 1; min-height: 0; }
+
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: var(--card-radius); padding: var(--card-padding);
+            transition: transform var(--transition-speed) ease, border-color var(--transition-speed) ease;
+        }
+        .card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.15); }
+        .card-accent { border-color: var(--accent); background: linear-gradient(135deg, rgba(255,87,34,0.12) 0%, var(--bg-card) 100%); }
+        .card-value { font-family: var(--font-display); font-size: var(--h3-size); color: var(--accent); line-height: 1.2; margin-bottom: clamp(0.15rem, 0.5vw, 0.35rem); }
+        .card-label { font-size: var(--small-size); color: var(--text-secondary); line-height: 1.3; }
+
+        .bullet-list { list-style: none; display: flex; flex-direction: column; gap: clamp(0.3rem, 0.8vw, 0.6rem); }
+        .bullet-list li { position: relative; padding-left: clamp(1rem, 2vw, 1.5rem); font-size: var(--body-size); color: var(--text-secondary); line-height: 1.5; }
+        .bullet-list li::before { content: ''; position: absolute; left: 0; top: clamp(0.35rem, 0.7vw, 0.55rem); width: clamp(0.3rem, 0.6vw, 0.45rem); height: clamp(0.3rem, 0.6vw, 0.45rem); background: var(--accent); border-radius: 50%; }
+
+        .icon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.5rem, 1.2vw, 1rem); }
+        .icon-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); padding: var(--card-padding); text-align: center; transition: transform var(--transition-speed) ease, border-color var(--transition-speed) ease; }
+        .icon-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .icon-card .icon { font-size: clamp(1.5rem, 3vw, 2.5rem); margin-bottom: clamp(0.3rem, 0.8vw, 0.5rem); }
+        .icon-card h3 { font-size: var(--small-size); margin-bottom: clamp(0.15rem, 0.4vw, 0.25rem); }
+        .icon-card p { font-size: var(--label-size); color: var(--text-secondary); line-height: 1.4; }
+
+        .market-bar { display: flex; align-items: center; gap: clamp(0.4rem, 1vw, 0.75rem); margin-bottom: clamp(0.5rem, 1vw, 0.8rem); }
+        .market-bar-label { font-size: var(--small-size); color: var(--text-secondary); width: clamp(7rem, 14vw, 11rem); text-align: right; flex-shrink: 0; }
+        .market-bar-track { flex: 1; height: clamp(0.5rem, 1.2vw, 0.85rem); background: rgba(255,255,255,0.08); border-radius: 100px; overflow: hidden; }
+        .market-bar-fill { height: 100%; border-radius: 100px; background: var(--accent); transition: width 1.5s ease; }
+        .market-bar-value { font-family: var(--font-display); font-size: var(--small-size); color: var(--accent); width: clamp(5rem, 9vw, 7rem); flex-shrink: 0; }
+
+        .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(0.4rem, 1vw, 0.75rem); }
+        .stat-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); padding: clamp(0.5rem, 1vw, 0.8rem); text-align: center; }
+        .stat-card .stat-number { font-family: var(--font-display); font-size: clamp(1.2rem, 2.5vw, 2rem); color: var(--accent); line-height: 1.2; }
+        .stat-card .stat-label { font-size: var(--label-size); color: var(--text-secondary); margin-top: clamp(0.1rem, 0.3vw, 0.2rem); }
+
+        .location-mini { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); padding: clamp(0.4rem, 0.8vw, 0.6rem) clamp(0.6rem, 1vw, 0.8rem); display: flex; align-items: center; gap: clamp(0.4rem, 0.8vw, 0.6rem); }
+        .location-mini .loc-dot { width: clamp(0.4rem, 0.7vw, 0.55rem); height: clamp(0.4rem, 0.7vw, 0.55rem); border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+        .location-mini .loc-name { font-family: var(--font-display); font-size: var(--small-size); text-transform: uppercase; }
+        .location-mini .loc-detail { font-size: var(--label-size); color: var(--text-secondary); }
+        .location-mini .loc-status { font-size: var(--label-size); font-weight: 700; color: #4CAF50; margin-left: auto; flex-shrink: 0; }
+        .location-mini .loc-status.expansion { color: var(--accent); }
+
+        .quote-small { font-size: var(--body-size); color: var(--text-secondary); line-height: 1.5; border-left: 3px solid var(--accent); padding-left: clamp(0.6rem, 1.5vw, 1.2rem); }
+
+        .slide-bg-image {
+            position: absolute; inset: 0; background-size: cover; background-position: center; z-index: 0;
+        }
+        .slide-bg-image::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(26,26,26,0.88) 0%, rgba(26,26,26,0.65) 50%, rgba(26,26,26,0.92) 100%);
+        }
+
+        .photo-strip {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.3rem, 0.8vw, 0.5rem);
+            margin-top: clamp(0.5rem, 1.2vw, 1rem);
+        }
+        .photo-strip img {
+            width: 100%; height: clamp(100px, 20vh, 200px); object-fit: cover;
+            border-radius: var(--card-radius); border: 1px solid var(--border-subtle);
+        }
+        @media (max-width: 600px) {
+            .photo-strip { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .slide-photo-side {
+            width: 100%; height: 100%; object-fit: cover;
+            border-radius: var(--card-radius); border: 1px solid var(--border-subtle);
+            max-height: min(55vh, 450px);
+        }
+
+        .cta-button {
+            display: inline-flex; align-items: center; gap: clamp(0.4rem, 0.8vw, 0.6rem);
+            padding: clamp(0.6rem, 1.2vw, 0.9rem) clamp(1.2rem, 2.5vw, 2rem);
+            background: var(--accent); color: var(--text-on-accent);
+            font-family: var(--font-display); font-size: var(--body-size);
+            text-transform: uppercase; text-decoration: none; border-radius: var(--card-radius);
+            border: none; cursor: pointer; transition: background var(--transition-speed) ease, transform 0.2s ease; letter-spacing: 0.05em;
+        }
+        .cta-button:hover { background: var(--accent-light); transform: translateY(-2px); }
+
+        .contact-row { display: flex; justify-content: center; gap: clamp(0.5rem, 1.5vw, 1.2rem); flex-wrap: wrap; }
+        .contact-card { display: flex; align-items: center; gap: clamp(0.3rem, 0.6vw, 0.5rem); background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); padding: clamp(0.4rem, 0.8vw, 0.6rem) clamp(0.6rem, 1.2vw, 1rem); font-size: var(--small-size); color: var(--text-secondary); text-decoration: none; transition: border-color var(--transition-speed) ease; }
+        .contact-card:hover { border-color: var(--accent); }
+        .contact-card .contact-icon { font-size: clamp(1rem, 1.5vw, 1.3rem); }
+
+        .reveal { opacity: 0; transform: translateY(var(--reveal-distance)); transition: opacity var(--transition-speed) ease, transform var(--transition-speed) ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.1s; } .delay-2 { transition-delay: 0.2s; } .delay-3 { transition-delay: 0.3s; } .delay-4 { transition-delay: 0.4s; }
+
+        .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); z-index: 1000; transition: width 0.3s ease; }
+
+        .nav-dots { position: fixed; right: clamp(0.5rem, 1.5vw, 1.2rem); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: clamp(0.3rem, 0.6vw, 0.5rem); z-index: 999; }
+        .nav-dot { width: clamp(0.35rem, 0.6vw, 0.5rem); height: clamp(0.35rem, 0.6vw, 0.5rem); border-radius: 50%; background: rgba(255,255,255,0.2); cursor: pointer; transition: all 0.3s ease; border: none; padding: 0; }
+        .nav-dot.active { background: var(--accent); transform: scale(1.4); }
+        .nav-dot:hover { background: var(--accent-light); }
+
+        .keyboard-hint { position: fixed; bottom: clamp(1rem, 2.5vw, 2rem); left: 50%; transform: translateX(-50%); font-size: var(--label-size); color: var(--text-muted); z-index: 998; display: flex; align-items: center; gap: clamp(0.3rem, 0.6vw, 0.5rem); opacity: 1; transition: opacity 1s ease; }
+        .keyboard-hint.hidden { opacity: 0; pointer-events: none; }
+        .key-icon { display: inline-flex; align-items: center; justify-content: center; width: clamp(1.2rem, 2vw, 1.6rem); height: clamp(1.2rem, 2vw, 1.6rem); border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; font-size: clamp(0.55rem, 0.8vw, 0.7rem); }
+
+        .section-header { margin-bottom: clamp(0.5rem, 1.5vw, 1.2rem); }
+        .gap-sm { gap: clamp(0.3rem, 0.8vw, 0.5rem); }
+        .gap-md { gap: clamp(0.5rem, 1.2vw, 1rem); }
+        .flex-col { display: flex; flex-direction: column; }
+        .flex-1 { flex: 1; min-height: 0; }
+        .justify-center { justify-content: center; }
+        .text-center { text-align: center; }
+
+        @media (max-width: 768px) {
+            .two-col { grid-template-columns: 1fr; gap: clamp(0.5rem, 2vw, 1rem); }
+            .icon-grid { grid-template-columns: repeat(2, 1fr); }
+            .stat-grid { grid-template-columns: repeat(2, 1fr); }
+            .location-grid { grid-template-columns: 1fr !important; }
+            .service-grid { grid-template-columns: 1fr !important; }
+            .nav-dots { display: none; }
+        }
+        @media (max-width: 600px) {
+            .icon-grid { grid-template-columns: repeat(2, 1fr); }
+            .stat-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-row { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav-dots" id="navDots"></nav>
+<div class="keyboard-hint" id="keyboardHint">
+    <span class="key-icon">&#8593;</span>
+    <span class="key-icon">&#8595;</span>
+    <span>Navigate slides</span>
+</div>
+
+
+<!-- === SLIDE 01 — TITLE === -->
+<section class="slide" id="slide-1">
+    <div class="slide-bg-image" style="background-image: url('photos/bemidji-hero.jpg');"></div>
+    <span class="slide-number-bg">01</span>
+    <div class="slide-content" style="justify-content: center; align-items: center; text-align: center;">
+        <div class="reveal">
+            <p class="label" style="margin-bottom: clamp(0.3rem, 0.8vw, 0.5rem);">Bitcoin Mining in 2026</p>
+        </div>
+        <h1 class="reveal delay-1">
+            THE <span class="accent">OPPORTUNITY</span>
+        </h1>
+        <p class="subtitle reveal delay-2" style="max-width: 700px; margin-top: clamp(0.5rem, 1.5vw, 1rem);">
+            Post-halving economics. Cheap hardware. Weak miners exiting.<br>The window is open for disciplined operators.
+        </p>
+        <div class="reveal delay-3" style="margin-top: clamp(1rem, 2vw, 1.5rem);">
+            <p style="font-size: var(--label-size); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.15em;">
+                Presented by <span style="color: var(--accent); font-weight: 700;">New Mining Company</span>
+            </p>
+        </div>
+    </div>
+    <div class="bottom-bar">
+        <a href="https://new-mining.co" target="_blank">new-mining.co</a>
+        <span>March 2026</span>
+    </div>
+</section>
+
+
+<!-- === SLIDE 02 — WHY NOW === -->
+<section class="slide slide-alt" id="slide-2">
+    <span class="slide-number-bg">02</span>
+    <div class="breadcrumb"><span class="accent">02</span> &mdash; Why Now</div>
+
+    <div class="slide-content">
+        <div class="section-header reveal" style="text-align: center;">
+            <h2>Why Bitcoin Mining <span class="accent">in 2026</span></h2>
+            <p class="subtitle" style="margin-top: clamp(0.2rem, 0.5vw, 0.35rem);">Four forces creating an entry window for infrastructure investors</p>
+        </div>
+
+        <div class="two-col">
+            <div class="flex-col gap-md justify-center">
+                <div class="reveal delay-1">
+                    <div class="market-bar">
+                        <span class="market-bar-label">BTC Price</span>
+                        <div class="market-bar-track"><div class="market-bar-fill" style="width: 70%;"></div></div>
+                        <span class="market-bar-value">$70,000+</span>
+                    </div>
+                    <div class="market-bar">
+                        <span class="market-bar-label">Block Reward</span>
+                        <div class="market-bar-track"><div class="market-bar-fill" style="width: 50%;"></div></div>
+                        <span class="market-bar-value">3.125 BTC</span>
+                    </div>
+                    <div class="market-bar">
+                        <span class="market-bar-label">ASIC Prices</span>
+                        <div class="market-bar-track"><div class="market-bar-fill" style="width: 60%;"></div></div>
+                        <span class="market-bar-value">&minus;60% from peak</span>
+                    </div>
+                    <div class="market-bar">
+                        <span class="market-bar-label">Weak Miners</span>
+                        <div class="market-bar-track"><div class="market-bar-fill" style="width: 45%;"></div></div>
+                        <span class="market-bar-value">Exiting market</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-col gap-md justify-center">
+                <div class="card card-accent reveal delay-2">
+                    <h3 style="margin-bottom: clamp(0.4rem, 0.8vw, 0.6rem);">The Setup</h3>
+                    <ul class="bullet-list">
+                        <li>The halving cut block rewards. Miners with high electricity costs shut down.</li>
+                        <li>Hashprice compresses. The network rewards efficient operators.</li>
+                        <li>ASIC hardware trades at cycle lows. Infrastructure is cheaper to build.</li>
+                        <li>Operators with cheap power and operational history gain market share.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="bottom-bar">
+        <a href="https://new-mining.co" target="_blank">new-mining.co</a>
+        <span>March 2026</span>
+    </div>
+</section>
+
+
+<!-- === SLIDE 03 — OUR EDGE === -->
+<section class="slide" id="slide-3">
+    <span class="slide-number-bg">03</span>
+    <div class="breadcrumb"><span class="accent">03</span> &mdash; Our Edge</div>
+
+    <div class="slide-content">
+        <div class="section-header reveal" style="text-align: center;">
+            <h2>Why <span class="accent">New Mining</span></h2>
+            <p class="subtitle" style="margin-top: clamp(0.2rem, 0.5vw, 0.35rem);">Built for this cycle</p>
+        </div>
+
+        <div class="icon-grid reveal delay-1" style="max-width: 900px; margin: 0 auto;">
+            <div class="icon-card">
+                <div class="icon">&#10052;&#65039;</div>
+                <h3>Cold Climate</h3>
+                <p>North Dakota winters provide free cooling 6 months per year. Zero active cooling cost November through April.</p>
+            </div>
+            <div class="icon-card">
+                <div class="icon">&#9889;</div>
+                <h3>Wholesale Power</h3>
+                <p>Dedicated substations at each site. Direct access to wholesale electricity rates across all U.S. facilities.</p>
+            </div>
+            <div class="icon-card">
+                <div class="icon">&#127959;&#65039;</div>
+                <h3>9 Years Operating</h3>
+                <p>Mining infrastructure since 2017. Five countries. 140+ clients trust us with their hardware.</p>
+            </div>
+        </div>
+
+        <div class="photo-strip reveal delay-2" style="max-width: 900px; margin: 0 auto;">
+            <img src="photos/containers-snow.jpg" alt="Mining containers in winter">
+            <img src="photos/substation-winter.jpg" alt="Dedicated substation">
+            <img src="photos/asic-racks.jpg" alt="ASIC miners inside container">
+        </div>
+    </div>
+    <div class="bottom-bar">
+        <a href="https://new-mining.co" target="_blank">new-mining.co</a>
+        <span>March 2026</span>
+    </div>
+</section>
+
+
+<!-- === SLIDE 04 — THE NUMBERS === -->
+<section class="slide slide-alt" id="slide-4">
+    <span class="slide-number-bg">04</span>
+    <div class="breadcrumb"><span class="accent">04</span> &mdash; Scale</div>
+
+    <div class="slide-content">
+        <div class="section-header reveal" style="text-align: center;">
+            <h2>Where We Are <span class="accent">Today</span></h2>
+        </div>
+
+        <div class="stat-grid reveal delay-1" style="max-width: 700px; margin: 0 auto; gap: clamp(0.6rem, 1.5vw, 1.2rem);">
+            <div class="stat-card" style="padding: clamp(1.2rem, 2.5vw, 2rem);">
+                <div class="stat-number" style="font-size: clamp(2rem, 4.5vw, 3.5rem);">65 <span style="font-size: 0.5em;">MW</span></div>
+                <div class="stat-label">Total Capacity</div>
+            </div>
+            <div class="stat-card" style="padding: clamp(1.2rem, 2.5vw, 2rem);">
+                <div class="stat-number" style="font-size: clamp(2rem, 4.5vw, 3.5rem);">11,500+</div>
+                <div class="stat-label">Miners Managed</div>
+            </div>
+            <div class="stat-card" style="padding: clamp(1.2rem, 2.5vw, 2rem);">
+                <div class="stat-number" style="font-size: clamp(2rem, 4.5vw, 3.5rem);">140+</div>
+                <div class="stat-label">Clients from 15 Countries</div>
+            </div>
+            <div class="stat-card" style="padding: clamp(1.2rem, 2.5vw, 2rem);">
+                <div class="stat-number" style="font-size: clamp(2rem, 4.5vw, 3.5rem);">9 <span style="font-size: 0.5em;">Years</span></div>
+                <div class="stat-label">Operating History</div>
+            </div>
+        </div>
+
+        <div class="reveal delay-2" style="max-width: 700px; margin: clamp(0.8rem, 2vw, 1.5rem) auto 0;">
+            <div class="card card-accent" style="text-align: center;">
+                <p style="font-size: var(--body-size); color: var(--text-secondary); line-height: 1.6;">
+                    Three sites across North Dakota and Minnesota. 24/7 operations through &minus;35&deg;F winters.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="bottom-bar">
+        <a href="https://new-mining.co" target="_blank">new-mining.co</a>
+        <span>March 2026</span>
+    </div>
+</section>
+
+
+<!-- === SLIDE 05 — FACILITIES === -->
+<section class="slide" id="slide-5">
+    <span class="slide-number-bg">05</span>
+    <div class="breadcrumb"><span class="accent">05</span> &mdash; Facilities</div>
+
+    <div class="slide-content">
+        <div class="section-header reveal" style="text-align: center;">
+            <h2>U.S. <span class="accent">Facilities</span></h2>
+            <p class="subtitle" style="margin-top: clamp(0.2rem, 0.5vw, 0.35rem);">Dedicated substations, cold-air cooling, remote locations</p>
+        </div>
+
+        <div class="location-grid reveal delay-1" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.4rem, 1vw, 0.75rem); max-width: 800px; margin: 0 auto;">
+            <div class="location-mini">
+                <div class="loc-dot"></div>
+                <div><div class="loc-name">Bemidji, MN</div><div class="loc-detail">4 MW</div></div>
+                <div class="loc-status">LIVE</div>
+            </div>
+            <div class="location-mini">
+                <div class="loc-dot"></div>
+                <div><div class="loc-name">Bemidji, MN</div><div class="loc-detail">6 MW</div></div>
+                <div class="loc-status">LIVE</div>
+            </div>
+            <div class="location-mini">
+                <div class="loc-dot"></div>
+                <div><div class="loc-name">Langdon, ND</div><div class="loc-detail">10-15 MW</div></div>
+                <div class="loc-status">LIVE</div>
+            </div>
+            <div class="location-mini">
+                <div class="loc-dot"></div>
+                <div><div class="loc-name">Fargo, ND</div><div class="loc-detail">4 MW</div></div>
+                <div class="loc-status">LIVE</div>
+            </div>
+            <div class="location-mini">
+                <div class="loc-dot"></div>
+                <div><div class="loc-name">Grand Forks, ND</div><div class="loc-detail">6 MW</div></div>
+                <div class="loc-status">LIVE</div>
+            </div>
+            <div class="location-mini">
+                <div class="loc-dot" style="background: var(--accent);"></div>
+                <div><div class="loc-name">Expansion</div><div class="loc-detail">25+ MW</div></div>
+                <div class="loc-status expansion">PLANNED</div>
+            </div>
+        </div>
+
+        <div class="photo-strip reveal delay-2" style="max-width: 800px; margin: clamp(0.5rem, 1vw, 0.8rem) auto 0;">
+            <img src="photos/substation-tower.jpg" alt="Substation with tower">
+            <img src="photos/site-summer.jpg" alt="Mining containers and transformer">
+            <img src="photos/substation-winter.jpg" alt="Winter substation">
+        </div>
+
+        <div class="reveal delay-3" style="text-align: center; margin-top: clamp(0.4rem, 0.8vw, 0.6rem); color: var(--text-muted); font-size: var(--small-size);">
+            All sites powered by dedicated substations with wholesale power access
+        </div>
+    </div>
+    <div class="bottom-bar">
+        <a href="https://new-mining.co" target="_blank">new-mining.co</a>
+        <span>March 2026</span>
+    </div>
+</section>
+
+
+<!-- === SLIDE 06 — WHAT WE DO === -->
+<section class="slide slide-alt" id="slide-6">
+    <div class="slide-bg-image" style="background-image: url('photos/asic-racks.jpg'); opacity: 0.15;"></div>
+    <span class="slide-number-bg">06</span>
+    <div class="breadcrumb"><span class="accent">06</span> &mdash; Operations</div>
+
+    <div class="slide-content">
+        <div class="section-header reveal" style="text-align: center;">
+            <h2>Full-Cycle <span class="accent">Operator</span></h2>
+            <p class="subtitle" style="margin-top: clamp(0.2rem, 0.5vw, 0.35rem);">We build, host, repair, and monitor. One team handles everything.</p>
+        </div>
+
+        <div class="two-col">
+            <div class="service-grid reveal delay-1" style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.4rem, 1vw, 0.75rem);">
+                <div class="card" style="display: flex; align-items: flex-start; gap: clamp(0.5rem, 1vw, 0.8rem);">
+                    <div style="font-size: 1.5rem; line-height: 1;">&#9889;</div>
+                    <div>
+                        <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 0.2rem;">Site Build</div>
+                        <div style="color: var(--text-secondary); font-size: var(--label-size); line-height: 1.4;">Substation, transformer, container deployment from scratch</div>
+                    </div>
+                </div>
+                <div class="card" style="display: flex; align-items: flex-start; gap: clamp(0.5rem, 1vw, 0.8rem);">
+                    <div style="font-size: 1.5rem; line-height: 1;">&#128295;</div>
+                    <div>
+                        <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 0.2rem;">Hosting &amp; Repair</div>
+                        <div style="color: var(--text-secondary); font-size: var(--label-size); line-height: 1.4;">Board-level diagnostics, in-house repair, no third-party delays</div>
+                    </div>
+                </div>
+                <div class="card" style="display: flex; align-items: flex-start; gap: clamp(0.5rem, 1vw, 0.8rem);">
+                    <div style="font-size: 1.5rem; line-height: 1;">&#128202;</div>
+                    <div>
+                        <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 0.2rem;">Monitoring</div>
+                        <div style="color: var(--text-secondary); font-size: var(--label-size); line-height: 1.4;">Proprietary 24/7 hashrate, temperature, and uptime tracking</div>
+                    </div>
+                </div>
+                <div class="card" style="display: flex; align-items: flex-start; gap: clamp(0.5rem, 1vw, 0.8rem);">
+                    <div style="font-size: 1.5rem; line-height: 1;">&#129309;</div>
+                    <div>
+                        <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 0.2rem;">OEM Partnerships</div>
+                        <div style="color: var(--text-secondary); font-size: var(--label-size); line-height: 1.4;">Bitmain, MicroBT, Canaan: priority access and volume pricing</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-col gap-md justify-center reveal delay-2">
+                <ul class="bullet-list" style="font-size: clamp(0.95rem, 1.4vw, 1.1rem);">
+                    <li>Every miner tracked by serial number</li>
+                    <li>Live investor dashboard with pool-level reporting</li>
+                    <li>International team: U.S. operations + global engineering expertise, 24/7 coverage</li>
+                    <li>Blockchain Life conference sponsor since 2021</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="bottom-bar">
+        <a href="https://new-mining.co" target="_blank">new-mining.co</a>
+        <span>March 2026</span>
+    </div>
+</section>
+
+
+<!-- === SLIDE 07 — TRACK RECORD === -->
+<section class="slide" id="slide-7">
+    <span class="slide-number-bg">07</span>
+    <div class="breadcrumb"><span class="accent">07</span> &mdash; Track Record</div>
+
+    <div class="slide-content" style="justify-content: center; align-items: center; text-align: center;">
+        <div class="reveal">
+            <h2>9 Years. 5 Countries. <span class="accent">One Team.</span></h2>
+        </div>
+        <div class="reveal delay-1" style="max-width: 650px; margin-top: clamp(0.8rem, 2vw, 1.5rem);">
+            <p class="subtitle" style="line-height: 1.7;">
+                Operating mining infrastructure since 2017. We built and managed facilities across multiple countries before relocating our entire operation to the United States. The same team that started with 0.5 MW now runs 65 MW across North Dakota and Minnesota.
+            </p>
+        </div>
+        <div class="photo-strip reveal delay-2" style="max-width: 700px; grid-template-columns: 1fr 1fr; margin-top: clamp(0.8rem, 1.5vw, 1.2rem);">
+            <img src="photos/booth-bl21.jpg" alt="Blockchain Life 2021 Moscow booth" style="height: clamp(120px, 25vh, 240px);">
+            <img src="photos/team-booth.jpg" alt="Team at Blockchain Life 2024 Dubai" style="height: clamp(120px, 25vh, 240px);">
+        </div>
+        <div class="reveal delay-3" style="text-align: center; margin-top: clamp(0.3rem, 0.6vw, 0.5rem); color: var(--text-muted); font-size: var(--label-size);">
+            Blockchain Life 2021, Moscow &bull; Blockchain Life 2024, Dubai
+        </div>
+    </div>
+    <div class="bottom-bar">
+        <a href="https://new-mining.co" target="_blank">new-mining.co</a>
+        <span>March 2026</span>
+    </div>
+</section>
+
+
+<!-- === SLIDE 08 — TEAM === -->
+<section class="slide slide-alt" id="slide-8">
+    <span class="slide-number-bg">08</span>
+    <div class="breadcrumb"><span class="accent">08</span> &mdash; Team</div>
+
+    <div class="slide-content">
+        <div class="section-header reveal" style="text-align: center;">
+            <h2><span class="accent">Leadership</span></h2>
+        </div>
+
+        <div class="two-col" style="align-items: center;">
+            <div class="flex-col justify-center gap-md reveal delay-1">
+                <div class="card" style="padding: clamp(1.2rem, 2.5vw, 2rem);">
+                    <div style="font-family: var(--font-display); font-size: var(--h3-size); text-transform: uppercase; margin-bottom: clamp(0.3rem, 0.6vw, 0.5rem);">Denis Slabakov</div>
+                    <div style="color: var(--accent); font-size: var(--body-size); font-weight: 600; margin-bottom: clamp(0.5rem, 1vw, 0.8rem);">Founder &amp; CEO</div>
+                    <div style="color: var(--text-secondary); font-size: var(--body-size); line-height: 1.6;">
+                        IEEE Senior Member &bull; MIPT Graduate<br>
+                        9 years building and operating Bitcoin mining infrastructure.<br>
+                        Facilities across multiple countries, now fully U.S.-based.
+                    </div>
+                </div>
+                <div style="color: var(--text-secondary); font-size: var(--body-size); border-left: 3px solid var(--accent); padding-left: clamp(0.6rem, 1.2vw, 1rem);">
+                    Full-cycle team: U.S. on-site operations + international engineering and support, 24/7
+                </div>
+            </div>
+
+            <div class="reveal delay-2" style="text-align: center;">
+                <img src="photos/team-bl24-dubai.jpg" alt="Team at Blockchain Life 2024 Dubai" style="max-height: min(65vh, 500px); width: auto; max-width: 100%; border-radius: var(--card-radius); border: 1px solid var(--border-subtle);">
+                <div style="color: var(--text-muted); font-size: var(--label-size); margin-top: clamp(0.3rem, 0.5vw, 0.4rem);">Blockchain Life 2024, Dubai</div>
+            </div>
+        </div>
+    </div>
+    <div class="bottom-bar">
+        <a href="https://new-mining.co" target="_blank">new-mining.co</a>
+        <span>March 2026</span>
+    </div>
+</section>
+
+
+<!-- === SLIDE 09 — CTA === -->
+<section class="slide" id="slide-9">
+    <span class="slide-number-bg">09</span>
+
+    <div class="slide-content" style="justify-content: center; align-items: center; text-align: center;">
+        <div class="reveal">
+            <h2>Let's <span class="accent">Talk</span></h2>
+        </div>
+        <p class="subtitle reveal delay-1" style="max-width: 550px; margin-top: clamp(0.3rem, 0.8vw, 0.5rem);">
+            Whether you're looking for hosting, colocation, or infrastructure investment
+        </p>
+
+        <div class="reveal delay-2" style="margin-top: clamp(1rem, 2.5vw, 2rem);">
+            <a href="https://calendly.com/newminingcompany/crypto-mining-discovery" target="_blank" class="cta-button">
+                Schedule a Call &#8594;
+            </a>
+        </div>
+
+        <div class="contact-row reveal delay-3" style="margin-top: clamp(1rem, 2vw, 1.5rem);">
+            <a href="mailto:ds@nmc.email" class="contact-card">
+                <span class="contact-icon">&#128231;</span>
+                <span>ds@nmc.email</span>
+            </a>
+            <a href="https://new-mining.co" target="_blank" class="contact-card">
+                <span class="contact-icon">&#127760;</span>
+                <span>new-mining.co</span>
+            </a>
+            <a href="https://www.linkedin.com/company/newminingcompany" target="_blank" class="contact-card">
+                <span class="contact-icon">&#128188;</span>
+                <span>LinkedIn: New Mining Company</span>
+            </a>
+        </div>
+    </div>
+    <div class="bottom-bar">
+        <a href="https://new-mining.co" target="_blank">new-mining.co</a>
+        <span>March 2026</span>
+    </div>
+</section>
+
+
+<script>
+class SlidePresentation {
+    constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.totalSlides = this.slides.length;
+        this.currentSlide = 0;
+        this.setupNavDots();
+        this.setupProgressBar();
+        this.setupKeyboardNavigation();
+        this.setupTouchNavigation();
+        this.setupScrollTracking();
+        this.setupIntersectionObserver();
+        this.autoHideKeyboardHint();
+    }
+
+    setupNavDots() {
+        const navDots = document.getElementById('navDots');
+        if (!navDots) return;
+        for (let i = 0; i < this.totalSlides; i++) {
+            const dot = document.createElement('button');
+            dot.classList.add('nav-dot');
+            dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => this.goToSlide(i));
+            navDots.appendChild(dot);
+        }
+    }
+
+    setupProgressBar() {
+        this.progressBar = document.getElementById('progressBar');
+        this.updateProgressBar();
+    }
+
+    updateProgressBar() {
+        if (!this.progressBar) return;
+        const progress = ((this.currentSlide + 1) / this.totalSlides) * 100;
+        this.progressBar.style.width = progress + '%';
+    }
+
+    goToSlide(index) {
+        if (index < 0 || index >= this.totalSlides) return;
+        this.currentSlide = index;
+        this.slides[index].scrollIntoView({ behavior: 'smooth' });
+        this.updateNavDots();
+        this.updateProgressBar();
+    }
+
+    nextSlide() { if (this.currentSlide < this.totalSlides - 1) this.goToSlide(this.currentSlide + 1); }
+    prevSlide() { if (this.currentSlide > 0) this.goToSlide(this.currentSlide - 1); }
+
+    updateNavDots() {
+        document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+            dot.classList.toggle('active', i === this.currentSlide);
+        });
+    }
+
+    setupKeyboardNavigation() {
+        document.addEventListener('keydown', (e) => {
+            switch (e.key) {
+                case 'ArrowDown': case 'ArrowRight': case ' ': case 'PageDown':
+                    e.preventDefault(); this.nextSlide(); break;
+                case 'ArrowUp': case 'ArrowLeft': case 'PageUp':
+                    e.preventDefault(); this.prevSlide(); break;
+                case 'Home': e.preventDefault(); this.goToSlide(0); break;
+                case 'End': e.preventDefault(); this.goToSlide(this.totalSlides - 1); break;
+            }
+        });
+    }
+
+    setupTouchNavigation() {
+        document.addEventListener('touchstart', (e) => { this.touchStartY = e.changedTouches[0].screenY; }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+            this.touchEndY = e.changedTouches[0].screenY;
+            const diff = this.touchStartY - this.touchEndY;
+            if (Math.abs(diff) < 50) return;
+            diff > 0 ? this.nextSlide() : this.prevSlide();
+        }, { passive: true });
+    }
+
+    setupScrollTracking() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting && entry.intersectionRatio > 0.5) {
+                    const index = Array.from(this.slides).indexOf(entry.target);
+                    if (index !== -1 && index !== this.currentSlide) {
+                        this.currentSlide = index;
+                        this.updateNavDots();
+                        this.updateProgressBar();
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+        this.slides.forEach((slide) => observer.observe(slide));
+    }
+
+    setupIntersectionObserver() {
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+    }
+
+    autoHideKeyboardHint() {
+        const hint = document.getElementById('keyboardHint');
+        if (!hint) return;
+        setTimeout(() => hint.classList.add('hidden'), 5000);
+        const hideOnInteraction = () => {
+            hint.classList.add('hidden');
+            document.removeEventListener('keydown', hideOnInteraction);
+            document.removeEventListener('touchstart', hideOnInteraction);
+            document.removeEventListener('wheel', hideOnInteraction);
+        };
+        document.addEventListener('keydown', hideOnInteraction, { once: true });
+        document.addEventListener('touchstart', hideOnInteraction, { once: true });
+        document.addEventListener('wheel', hideOnInteraction, { once: true });
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => { new SlidePresentation(); });
+</script>
+
+</body>
+</html>
